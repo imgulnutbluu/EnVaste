@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7ff" />
+    <meta
+      name="description"
+      content="EnVaste Officer Platform — ระบบจัดการและติดตามการคัดแยกขยะอัจฉริยะ"
+    />
+    <title>EnVaste Officer Platform</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="EnVaste หน้าหลัก">
+          <span class="brand-mark">◒</span>
+          <span><strong>EnVaste</strong><small>OFFICER PLATFORM</small></span>
+        </a>
+        <p class="nav-caption">การดำเนินงานหลัก</p>
+        <nav class="main-nav" aria-label="เมนูหลัก">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">⌖</span><span>ภาพรวมและแผนที่ GIS</span>
+          </button>
+          <button class="nav-item" data-view="review">
+            <span class="nav-icon">✿</span><span>ตรวจสอบความถูกต้อง AI</span>
+            <span class="nav-badge">14</span>
+          </button>
+          <button class="nav-item" data-view="alerts">
+            <span class="nav-icon">♧</span><span>ตรวจจับการทุจริตและเฝ้าระวัง</span>
+          </button>
+          <button class="nav-item" data-view="activities">
+            <span class="nav-icon">▥</span><span>จัดการกิจกรรมและส่งออกรายงาน</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon">☷</span><span>ตั้งค่าระบบ</span>
+          </button>
+        </nav>
+        <div class="engine-status">
+          <span class="status-dot"></span>
+          <small>สถานะ AI Engine</small>
+          <strong>กำลังประมวลผลปกติ</strong>
+          <span>LATENCY 38ms</span>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="network-pill"><span class="status-dot"></span> ระบบเครือข่ายเรียลไทม์</div>
+          <span class="organization">กรมทรัพยากรทางทะเลและชายฝั่ง</span>
+          <div class="top-actions">
+            <button class="icon-button notification" aria-label="การแจ้งเตือน" id="notify">♧<i></i></button>
+            <span class="top-divider"></span>
+            <div class="account-name"><strong>พันตำรวจตรี ชานนท์ ส.</strong><small>Admin Officer</small></div>
+            <button class="avatar" aria-label="โปรไฟล์เจ้าหน้าที่">ช</button>
+          </div>
+        </header>
+        <div id="mobile-header" class="mobile-header">
+          <span class="brand-mark">◒</span><strong>EnVaste Officer</strong>
+          <button class="icon-button" id="mobile-menu" aria-label="เปิดเมนู">☰</button>
+        </div>
+        <section id="view-root" class="view-root" aria-live="polite"></section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="modal-root"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
