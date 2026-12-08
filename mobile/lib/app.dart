@@ -58,7 +58,6 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _selected = 0;
-  bool _cameraOn = false;
 
   static const _titles = [
     'หน้าหลัก',
@@ -84,10 +83,7 @@ class _AppShellState extends State<AppShell> {
     final screens = [
       HomeScreen(onScan: () => _select(2), onHistory: () => _select(1)),
       const HistoryScreen(),
-      ScanScreen(
-        cameraOn: _cameraOn,
-        onToggle: () => setState(() => _cameraOn = !_cameraOn),
-      ),
+      const ScanScreen(),
       const ImpactScreen(),
       ProfileScreen(onLogout: _logout),
     ];

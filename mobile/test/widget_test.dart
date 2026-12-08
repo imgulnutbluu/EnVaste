@@ -33,7 +33,7 @@ Future<void> _login(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('member can log in and scan waste', (tester) async {
+  testWidgets('member can log in and open the waste scanner', (tester) async {
     await tester.pumpWidget(const EnVasteApp());
 
     expect(find.text('ยินดีต้อนรับ'), findsOneWidget);
@@ -43,7 +43,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.document_scanner_outlined));
     await tester.pumpAndSettle();
 
-    expect(find.text('AI LIVE SCAN'), findsOneWidget);
+    expect(find.text('AI WASTE SCAN'), findsOneWidget);
+    expect(find.text('เลือกรูปขยะเพื่อเริ่มทดลอง AI'), findsOneWidget);
     await tester.drag(
       find.byKey(const ValueKey('scan-list')),
       const Offset(0, -500),
@@ -54,7 +55,8 @@ void main() {
     await tester.tap(scanButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('AI กำลังวิเคราะห์…'), findsOneWidget);
+    expect(find.text('กรุณาเลือกรูปภาพก่อนเริ่มวิเคราะห์'), findsOneWidget);
+    expect(find.text('เลือกรูปจากอัลบั้ม'), findsOneWidget);
   });
 
   testWidgets('member can navigate to impact, profile, and log out', (

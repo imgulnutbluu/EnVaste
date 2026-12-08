@@ -20,3 +20,6 @@ flutter test
 
 Member screens are separated under `lib/screens/auth/` and
 `lib/screens/member/`; shared theme and UI components are under `lib/`.
+The Python detection API is maintained separately in [`../backend/`](../backend/).
+Follow the repository's [API trial instructions](../README.md#python-detection-api)
+to run the model and connect this app.
